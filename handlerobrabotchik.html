@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>Анимация по квадрату</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <style>
+        #h1 {
+            position: absolute;
+            background: lightblue;
+            padding: 10px;
+            transition: all 0.1s ease;
+        }
+        
+        #h3 {
+            position: absolute;
+            background: lightgreen;
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            cursor: pointer;
+        }
+        
+        .info {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+        }
+        
+        .square {
+            position: absolute;
+            border: 2px dashed rgb(68, 52, 52);
+            width: 200px;
+            height: 200px;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="h1">sosmislam</h1>
+    <h2 id="h2">sore-bolnoi</h2>
+    <h3 id="h3">paragraf</h3>
+    
+    <div class="square" id="square"></div>
+    
+    <div class="info">
+        <p>Кликните в любом месте страницы, чтобы переместить заголовок "paragraf"</p>
+        <p>Заголовок "sosmislam" движется по квадрату автоматически</p>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-2.1.0.js"></script>
+    <script>
+        let currentDirection = 'right'; 
+        let steps = 0; 
+        const stepSize = 2; 
+        const squareSize = 200;
+        
+        $("#h1").offset({ top: 50, left: 50 });
+        
+        $("#square").offset({ top: 50, left: 50 });
+        
+        let moveHEADING = function() {
+            let currentOffset = $("#h1").offset();
+            let newTop = currentOffset.top;
+            let newLeft = currentOffset.left;
+            
+
+            switch(currentDirection) {
+                case 'right':
+                    newLeft += stepSize;
+                    steps += stepSize;
+                    if (steps >= squareSize) {
+                        currentDirection = 'down';
+                        steps = 0;
+                    }
+                    break;
+                case 'down':
+                    newTop += stepSize;
+                    steps += stepSize;
+                    if (steps >= squareSize) {
+                        currentDirection = 'left';
+                        steps = 0;
+                    }
+                    break;
+                case 'left':
+                    newLeft -= stepSize;
+                    steps += stepSize;
+                    if (steps >= squareSize) {
+                        currentDirection = 'up';
+                        steps = 0;
+                    }
+                    break;
+                case 'up':
+                    newTop -= stepSize;
+                    steps += stepSize;
+                    if (steps >= squareSize) {
+                        currentDirection = 'right';
+                        steps = 0;
+                    }
+                    break;
+            }
+            
+            $("#h1").offset({
+                top: newTop,
+                left: newLeft
+            });
+        }; 
+        setInterval(moveHEADING, 10); 
+        let clickHandler = function(event) {
+            alert("Клик по h2: " + event.pageX + ", " + event.pageY);
+        }
+        $("h2").click(clickHandler);
+        $("html").click(function(event) {
+            $("#h3").offset({
+                left: event.pageX,
+                top: event.pageY
+            });
+        });
+    </script>
+</body>
+</html>
